@@ -18,7 +18,7 @@ interface TaskItem {
 })
 export class AppComponent {
   private readonly http = inject(HttpClient);
-  private readonly apiBaseUrl = 'http://localhost:8080/api/tasks';
+  private readonly apiBaseUrl = '/api/tasks';
 
   tasks: TaskItem[] = [];
   newTitle = '';

@@ -5,6 +5,9 @@ Small proof-of-concept repository showing:
 - Quarkus backend with REST + JPA
 - Angular frontend
 - PostgreSQL started through Docker Compose
+- Gradle-based backend build
+- full-stack container workflow
+- Angular dev proxy for `/api`
 
 ## Structure
 
@@ -15,14 +18,14 @@ Small proof-of-concept repository showing:
 ## Prerequisites
 
 - Java 21
-- Maven 3.9+
+- Gradle 8.6+ (or use the included wrapper)
 - Node.js 22+
 - Docker
 
-## Start PostgreSQL
+## Start PostgreSQL only
 
 ```bash
-docker compose up -d
+docker compose up -d postgres
 ```
 
 This starts PostgreSQL on `localhost:5432` with:
@@ -35,7 +38,7 @@ This starts PostgreSQL on `localhost:5432` with:
 
 ```bash
 cd backend
-./mvnw quarkus:dev
+./gradlew quarkusDev
 ```
 
 The API will be available at `http://localhost:8080/api/tasks`.
@@ -46,11 +49,25 @@ Open a second terminal:
 
 ```bash
 cd frontend
-npm install
 npm start
 ```
 
 The app will be available at `http://localhost:4200`.
+
+The Angular dev server proxies `/api/*` to `http://localhost:8080`, so the
+frontend code uses relative API paths and does not need browser CORS setup.
+
+## Run the full stack with Docker
+
+```bash
+docker compose up --build
+```
+
+This will expose:
+
+- frontend: `http://localhost:4200`
+- backend: `http://localhost:8080`
+- postgres: `localhost:5432`
 
 ## What the demo does
 
