@@ -1,0 +1,61 @@
+<main class="page">
+  <section class="hero">
+    <p class="eyebrow">Quarkus + Angular + PostgreSQL</p>
+    <h1>Preview Environment Proof of Concept</h1>
+    <p class="subtitle">
+      This Angular app talks to a Quarkus backend backed by PostgreSQL. It lists
+      tasks from the API and lets you add new ones.
+    </p>
+  </section>
+
+  <section class="card form-card">
+    <div class="card-header">
+      <div>
+        <h2>Create Task</h2>
+        <p>Add a record to PostgreSQL through the Quarkus API.</p>
+      </div>
+      <button type="button" (click)="loadTasks()" [disabled]="loading || saving">Refresh</button>
+    </div>
+
+    <form class="task-form" (ngSubmit)="createTask()">
+      <input
+        type="text"
+        name="title"
+        [(ngModel)]="newTitle"
+        placeholder="Explain what this demo proves"
+        [disabled]="saving"
+      >
+      <button type="submit" [disabled]="saving || !newTitle.trim()">
+        {{ saving ? 'Saving...' : 'Add Task' }}
+      </button>
+    </form>
+  </section>
+
+  <section class="card list-card">
+    <div class="card-header">
+      <div>
+        <h2>Tasks</h2>
+        <p *ngIf="loading">Loading data from Quarkus...</p>
+        <p *ngIf="!loading">{{ tasks.length }} task(s) loaded</p>
+      </div>
+    </div>
+
+    <p *ngIf="error" class="error">{{ error }}</p>
+
+    <ul class="task-list" *ngIf="tasks.length; else emptyState">
+      <li *ngFor="let task of tasks" class="task-item">
+        <div>
+          <strong>{{ task.title }}</strong>
+          <p>Created {{ task.createdAt | date:'medium' }}</p>
+        </div>
+        <span class="badge" [class.badge-done]="task.done">
+          {{ task.done ? 'Done' : 'Open' }}
+        </span>
+      </li>
+    </ul>
+
+    <ng-template #emptyState>
+      <p class="empty">No tasks found yet.</p>
+    </ng-template>
+  </section>
+</main>
